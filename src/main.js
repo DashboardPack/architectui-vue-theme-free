@@ -11,11 +11,14 @@ import 'vue3-perfect-scrollbar/style.css'
 // Import BootstrapVueNext components individually
 import {
   BButton,
+  BButtonGroup,
   BRow,
   BCol,
   BCard,
   BCardBody,
+  BCardFooter,
   BCardHeader,
+  BForm,
   BFormCheckboxGroup,
   BFormRadioGroup,
   BFormInput,
@@ -26,6 +29,7 @@ import {
   BFormInvalidFeedback,
   BInputGroup,
   BInputGroupText,
+  BLink,
   BModal,
   BCollapse,
   BDropdown,
@@ -108,7 +112,24 @@ import {
   faUsers,
   faUserCheck,
   faDollarSign,
-  faChartLine
+  faChartLine,
+  faArchive,
+  faArrowsAlt,
+  faCode,
+  faExpandAlt,
+  faEyeSlash,
+  faHdd,
+  faMemory,
+  faMicrochip,
+  faPaperPlane,
+  faPause,
+  faPlay,
+  faRandom,
+  faRedo,
+  faRocket,
+  faSignInAlt,
+  faUndo,
+  faUserPlus
 } from '@fortawesome/free-solid-svg-icons'
 
 // Import FontAwesome brand icons for social media
@@ -177,6 +198,23 @@ library.add(
   faUserCheck,
   faDollarSign,
   faChartLine,
+  faArchive,
+  faArrowsAlt,
+  faCode,
+  faExpandAlt,
+  faEyeSlash,
+  faHdd,
+  faMemory,
+  faMicrochip,
+  faPaperPlane,
+  faPause,
+  faPlay,
+  faRandom,
+  faRedo,
+  faRocket,
+  faSignInAlt,
+  faUndo,
+  faUserPlus,
   // Brand icons
   faTwitter,
   faFacebook,
@@ -191,11 +229,14 @@ app.use(pinia) // Vue 3 state management
 app.use(createBootstrap()) // BootstrapVueNext with directives
 // Register BootstrapVueNext components with kebab-case names
 app.component('b-button', BButton)
+app.component('b-button-group', BButtonGroup)
 app.component('b-row', BRow)
 app.component('b-col', BCol)
 app.component('b-card', BCard)
 app.component('b-card-body', BCardBody)
+app.component('b-card-footer', BCardFooter)
 app.component('b-card-header', BCardHeader)
+app.component('b-form', BForm)
 app.component('b-form-checkbox-group', BFormCheckboxGroup)
 app.component('b-form-radio-group', BFormRadioGroup)
 app.component('b-form-input', BFormInput)
@@ -206,6 +247,7 @@ app.component('b-form-file', BFormFile)
 app.component('b-form-invalid-feedback', BFormInvalidFeedback)
 app.component('b-input-group', BInputGroup)
 app.component('b-input-group-text', BInputGroupText)
+app.component('b-link', BLink)
 app.component('b-modal', BModal)
 app.component('b-collapse', BCollapse)
 app.component('b-dropdown', BDropdown)

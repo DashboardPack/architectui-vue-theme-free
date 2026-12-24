@@ -71,11 +71,11 @@
 
             <div class="text-center">
               <b-button variant="primary" @click="randomizeBasic" class="me-2">
-                <i class="fas fa-random me-1"></i>
+                <font-awesome-icon icon="random" class="me-1" />
                 Randomize
               </b-button>
               <b-button variant="success" @click="resetProgress">
-                <i class="fas fa-undo me-1"></i>
+                <font-awesome-icon icon="undo" class="me-1" />
                 Reset
               </b-button>
             </div>
@@ -111,7 +111,7 @@
 
             <div class="text-center mt-3">
               <b-button variant="outline-primary" @click="animateColors">
-                <i class="fas fa-play me-1"></i>
+                <font-awesome-icon icon="play" class="me-1" />
                 Animate Colors
               </b-button>
             </div>
@@ -206,7 +206,7 @@
 
             <div class="text-center">
               <b-button variant="info" @click="randomizeSizes">
-                <i class="fas fa-arrows-alt me-1"></i>
+                <font-awesome-icon icon="arrows-alt" class="me-1" />
                 Change Value
               </b-button>
             </div>
@@ -242,11 +242,11 @@
 
             <div class="text-center mt-3">
               <b-button :variant="allStriped ? 'outline-warning' : 'warning'" @click="toggleStriped" class="me-2">
-                <i :class="allStriped ? 'fas fa-eye-slash' : 'fas fa-eye'" class="me-1"></i>
+                <font-awesome-icon :icon="allStriped ? 'eye-slash' : 'eye'" class="me-1" />
                 {{ allStriped ? 'Remove' : 'Add' }} Stripes
               </b-button>
               <b-button :variant="allAnimated ? 'outline-success' : 'success'" @click="toggleAnimated">
-                <i :class="allAnimated ? 'fas fa-pause' : 'fas fa-play'" class="me-1"></i>
+                <font-awesome-icon :icon="allAnimated ? 'pause' : 'play'" class="me-1" />
                 {{ allAnimated ? 'Stop' : 'Start' }} Animation
               </b-button>
             </div>
@@ -287,11 +287,15 @@
                   </div>
                   <div class="mt-2">
                     <b-button variant="primary" size="sm" @click="simulateUpload" :disabled="uploadFile.uploading">
-                      <i :class="uploadFile.uploading ? 'fas fa-spinner fa-spin' : 'fas fa-upload'" class="me-1"></i>
+                      <font-awesome-icon
+                        :icon="uploadFile.uploading ? 'spinner' : 'upload'"
+                        :spin="uploadFile.uploading"
+                        class="me-1"
+                      />
                       {{ uploadFile.uploading ? 'Uploading...' : 'Start Upload' }}
                     </b-button>
                     <b-button variant="outline-secondary" size="sm" @click="resetUpload" class="ms-2">
-                      <i class="fas fa-redo me-1"></i>
+                      <font-awesome-icon icon="redo" class="me-1" />
                       Reset
                     </b-button>
                   </div>
@@ -304,7 +308,7 @@
 
                   <div class="mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                      <span><i class="fas fa-microchip text-info me-1"></i>CPU Usage</span>
+                      <span><font-awesome-icon icon="microchip" class="text-info me-1" />CPU Usage</span>
                       <span class="text-muted">{{ Math.round(systemResources.cpu) }}%</span>
                     </div>
                     <div class="progress" style="height: 8px">
@@ -321,7 +325,7 @@
 
                   <div class="mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                      <span><i class="fas fa-memory text-warning me-1"></i>Memory</span>
+                      <span><font-awesome-icon icon="memory" class="text-warning me-1" />Memory</span>
                       <span class="text-muted">{{ Math.round(systemResources.memory) }}%</span>
                     </div>
                     <div class="progress" style="height: 8px">
@@ -338,7 +342,7 @@
 
                   <div class="mb-3">
                     <div class="d-flex justify-content-between align-items-center mb-1">
-                      <span><i class="fas fa-hdd text-danger me-1"></i>Disk Usage</span>
+                      <span><font-awesome-icon icon="hdd" class="text-danger me-1" />Disk Usage</span>
                       <span class="text-muted">{{ Math.round(systemResources.disk) }}%</span>
                     </div>
                     <div class="progress" style="height: 8px">

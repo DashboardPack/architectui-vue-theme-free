@@ -99,11 +99,11 @@
 
             <div class="d-flex flex-wrap justify-content-between">
               <b-button type="submit" variant="primary" class="mb-2">
-                <i class="fas fa-user-plus me-2"></i>
+                <font-awesome-icon icon="user-plus" class="me-2" />
                 Create Account
               </b-button>
               <b-button type="button" variant="outline-secondary" @click="resetGridForm" class="mb-2">
-                <i class="fas fa-undo me-2"></i>
+                <font-awesome-icon icon="undo" class="me-2" />
                 Reset
               </b-button>
             </div>
@@ -146,7 +146,7 @@
               </div>
               <div class="col-md-2">
                 <b-button type="submit" variant="primary" class="w-100">
-                  <i class="fas fa-sign-in-alt me-2"></i>
+                  <font-awesome-icon icon="sign-in-alt" class="me-2" />
                   Sign In
                 </b-button>
               </div>
@@ -187,7 +187,7 @@
               </div>
               <div class="col-md-4">
                 <b-button type="submit" variant="success" class="w-100">
-                  <i class="fas fa-rocket me-2"></i>
+                  <font-awesome-icon icon="rocket" class="me-2" />
                   Quick Submit
                 </b-button>
               </div>
@@ -314,11 +314,11 @@
               <b-col sm="9" offset-sm="3">
                 <div class="d-flex flex-wrap">
                   <b-button type="submit" variant="primary" class="me-2 mb-2">
-                    <i class="fas fa-paper-plane me-2"></i>
+                    <font-awesome-icon icon="paper-plane" class="me-2" />
                     Submit Application
                   </b-button>
                   <b-button type="button" variant="outline-secondary" @click="resetHorizontalForm" class="mb-2">
-                    <i class="fas fa-undo me-2"></i>
+                    <font-awesome-icon icon="undo" class="me-2" />
                     Reset
                   </b-button>
                 </div>
