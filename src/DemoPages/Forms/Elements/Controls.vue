@@ -6,7 +6,7 @@
         <div class="main-card mb-3 card">
           <div class="card-body">
             <h5 class="card-title">Controls Types</h5>
-            <b-form>
+            <b-form @submit.prevent="handleSubmit">
               <div class="mb-3">
                 <label for="exampleEmail" class="form-label">Email</label>
                 <b-form-input id="exampleEmail" type="email" placeholder="with a placeholder"></b-form-input>
@@ -21,7 +21,12 @@
               </div>
               <div class="mb-3">
                 <label for="exampleSelectMulti" class="form-label">Select Multiple</label>
-                <b-form-select id="exampleSelectMulti" multiple :options="['1', '2', '3', '4', '5']"></b-form-select>
+                <b-form-select
+                  id="exampleSelectMulti"
+                  v-model="formData.selectMulti"
+                  multiple
+                  :options="['1', '2', '3', '4', '5']"
+                ></b-form-select>
               </div>
               <div class="mb-3">
                 <label for="exampleText" class="form-label">Text Area</label>
@@ -44,7 +49,7 @@
         <div class="main-card mb-3 card">
           <div class="card-body">
             <h5 class="card-title">Sizing</h5>
-            <b-form>
+            <b-form @submit.prevent>
               <b-form-input size="lg" placeholder="Large input" class="mb-2"></b-form-input>
               <b-form-input placeholder="Default input" class="mb-2"></b-form-input>
               <b-form-input size="sm" placeholder="Small input" class="mb-2"></b-form-input>
@@ -58,7 +63,7 @@
         <div class="main-card mb-3 card">
           <div class="card-body">
             <h5 class="card-title">Checkboxes &amp; Radios</h5>
-            <b-form>
+            <b-form @submit.prevent>
               <b-form-radio-group
                 v-model="formData.radio"
                 :options="[
@@ -91,6 +96,7 @@
                 { text: 'Or this one', value: 'option2' },
                 { text: 'But not this disabled one', value: 'option3', disabled: true }
               ]"
+              stacked
             ></b-form-checkbox-group>
           </div>
         </div>
@@ -103,7 +109,6 @@
                 { text: 'An inline custom input', value: 'inline1' },
                 { text: 'and another one', value: 'inline2' }
               ]"
-              stacked="false"
             ></b-form-checkbox-group>
           </div>
         </div>
@@ -182,6 +187,7 @@
                   >
                   <b-form-select
                     id="exampleCustomMutlipleSelectDisabled"
+                    :model-value="[]"
                     disabled
                     multiple
                     :options="[
@@ -452,7 +458,7 @@ export default {
   methods: {
     handleSubmit() {
       // Handle form submission
-      alert('Form submitted! Check console for data.')
+      alert('Form submitted!')
     },
     handleFileChange(event) {
       this.formData.file = event.target.files[0]

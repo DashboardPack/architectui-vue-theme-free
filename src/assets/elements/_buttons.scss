@@ -121,7 +121,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $primary !important;
     border-color: $primary !important;
     color: $white !important;
@@ -136,7 +137,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $secondary !important;
     border-color: $secondary !important;
     color: $white !important;
@@ -151,7 +153,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $success !important;
     border-color: $success !important;
     color: $white !important;
@@ -166,7 +169,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $danger !important;
     border-color: $danger !important;
     color: $white !important;
@@ -181,7 +185,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $warning !important;
     border-color: $warning !important;
     color: $dark !important;
@@ -196,7 +201,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $info !important;
     border-color: $info !important;
     color: $white !important;
@@ -211,7 +217,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $light !important;
     border-color: $light !important;
     color: $dark !important;
@@ -226,7 +233,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $dark !important;
     border-color: $dark !important;
     color: $white !important;
@@ -242,7 +250,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $focus !important;
     border-color: $focus !important;
     color: $white !important;
@@ -257,7 +266,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $alternate !important;
     border-color: $alternate !important;
     color: $white !important;
@@ -274,7 +284,8 @@
   &:hover,
   &:focus,
   &:active,
-  &.active {
+  &.active,
+  .btn-check:checked + & {
     background: $primary !important;
     border-color: $primary !important;
     color: $white !important;

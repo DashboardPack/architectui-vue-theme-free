@@ -60,8 +60,10 @@
       </div>
 
       <b-table
-        :items="paginatedItems"
-        :fields="tableFields"
+        :items="filteredItems"
+        :fields="visibleFields"
+        :per-page="perPage"
+        :current-page="currentPage"
         :striped="striped"
         :bordered="bordered"
         :hover="hover"
@@ -290,16 +292,21 @@ export default {
         })
       })
     },
-    paginatedItems() {
-      const filtered = this.filteredItems
-      if (!Array.isArray(filtered)) return []
-
-      const start = (this.currentPage - 1) * this.perPage
-      const end = start + this.perPage
-      return filtered.slice(start, end)
+    visibleFields() {
+      if (this.sortable) return this.tableFields
+      return this.tableFields.map(field => ({ ...field, sortable: false }))
     },
     totalRows() {
       return Array.isArray(this.filteredItems) ? this.filteredItems.length : 0
+    }
+  },
+  watch: {
+    // Another search or page size gives another list: start at its first page
+    filter() {
+      this.currentPage = 1
+    },
+    perPage() {
+      this.currentPage = 1
     }
   },
   mounted() {
@@ -328,7 +335,7 @@ export default {
         if (index > -1) {
           this.items.splice(index, 1)
           // Reset to first page if current page is now empty
-          if (this.paginatedItems.length === 0 && this.currentPage > 1) {
+          if (this.currentPage > Math.ceil(this.totalRows / this.perPage)) {
             this.currentPage = 1
           }
         }

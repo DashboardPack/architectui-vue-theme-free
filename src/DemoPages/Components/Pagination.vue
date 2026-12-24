@@ -113,7 +113,7 @@
               :total-rows="largeRows"
               :per-page="largePerPage"
               :limit="3"
-              hide-goto-end-buttons
+              no-goto-end-buttons
               align="center"
               class="mb-3"
             ></b-pagination>
@@ -126,7 +126,7 @@
               :total-rows="largeRows"
               :per-page="largePerPage"
               :limit="4"
-              hide-ellipsis
+              no-ellipsis
               align="center"
               class="mb-3"
             ></b-pagination>

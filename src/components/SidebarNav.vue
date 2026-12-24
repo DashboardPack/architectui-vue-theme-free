@@ -30,10 +30,12 @@
 import { onMounted, onUnmounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSidebarStore } from '@/stores/sidebar'
+import { useUIStore } from '@/stores/ui'
 import SidebarMenuItem from './SidebarMenuItem.vue'
 
 const route = useRoute()
 const sidebarStore = useSidebarStore()
+const uiStore = useUIStore()
 
 // Window resize handler
 const handleResize = () => {
@@ -47,23 +49,36 @@ onMounted(() => {
 
   // Add window resize listener
   window.addEventListener('resize', handleResize)
+  document.addEventListener('click', closeMobileSidebar)
 })
 
 // Clean up event listeners
 onUnmounted(() => {
   window.removeEventListener('resize', handleResize)
+  document.removeEventListener('click', closeMobileSidebar)
 })
 
-// Watch for route changes to update active submenu
+// Watch for route changes to update active submenu and to close the menu on phones
 watch(
   () => route.path,
   newPath => {
     sidebarStore.updateActiveSubmenuFromRoute(newPath)
+    if (uiStore.mobileSidebarOpen) uiStore.toggleMobileSidebar()
   }
 )
 
+// On phones a tap next to the open menu closes it
+const closeMobileSidebar = event => {
+  if (!uiStore.mobileSidebarOpen) return
+  if (event.target.closest('.app-sidebar, .app-header__mobile-menu')) return
+  uiStore.toggleMobileSidebar()
+}
+
 // Handle sidebar hover for collapsed state
 const onSidebarHover = isHovering => {
+  // On phones only the menu button, a menu item or a tap next to the menu opens and closes the sidebar
+  if (uiStore.mobileSidebarOpen) return
+
   if (sidebarStore.isCollapsed) {
     const body = document.body
     if (isHovering) {

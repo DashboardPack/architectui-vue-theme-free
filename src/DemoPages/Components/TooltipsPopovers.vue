@@ -8,16 +8,16 @@
         <p class="text-muted mb-4">Hover over the buttons to see the tooltips in action.</p>
         <div class="text-center">
           <b-button id="tooltip-top" variant="primary" class="me-2 mb-2"> Tooltip on top </b-button>
-          <b-tooltip target="tooltip-top" placement="top" triggers="hover"> Tooltip on top </b-tooltip>
+          <b-tooltip target="tooltip-top" placement="top" hover> Tooltip on top </b-tooltip>
 
           <b-button id="tooltip-right" variant="primary" class="me-2 mb-2"> Tooltip on right </b-button>
-          <b-tooltip target="tooltip-right" placement="right" triggers="hover"> Tooltip on right </b-tooltip>
+          <b-tooltip target="tooltip-right" placement="right" hover> Tooltip on right </b-tooltip>
 
           <b-button id="tooltip-bottom" variant="primary" class="me-2 mb-2"> Tooltip on bottom </b-button>
-          <b-tooltip target="tooltip-bottom" placement="bottom" triggers="hover"> Tooltip on bottom </b-tooltip>
+          <b-tooltip target="tooltip-bottom" placement="bottom" hover> Tooltip on bottom </b-tooltip>
 
           <b-button id="tooltip-left" variant="primary" class="me-2 mb-2"> Tooltip on left </b-button>
-          <b-tooltip target="tooltip-left" placement="left" triggers="hover"> Tooltip on left </b-tooltip>
+          <b-tooltip target="tooltip-left" placement="left" hover> Tooltip on left </b-tooltip>
         </div>
 
         <h6 class="mb-3 mt-4">Tooltip Trigger Examples</h6>
@@ -44,7 +44,7 @@
 
           <!-- HOVER-ONLY TOOLTIP (Bootstrap-Vue-Next - this one works) -->
           <b-button id="tooltip-hover-only" variant="info" class="me-2 mb-2"> Hover for Tooltip </b-button>
-          <b-tooltip target="tooltip-hover-only" placement="bottom" triggers="hover">
+          <b-tooltip target="tooltip-hover-only" placement="bottom" hover>
             This tooltip appears on HOVER only!
           </b-tooltip>
         </div>
@@ -104,8 +104,7 @@
               >
                 <div class="popover-header">Popover {{ placement }}</div>
                 <div class="popover-body">
-                  Popover positioned at <strong>{{ placement }}</strong
-                  >. Click outside to close!
+                  Popover positioned at <strong>{{ placement }}</strong>. Click outside to close!
                 </div>
                 <div class="popover-arrow"></div>
               </div>
@@ -123,7 +122,7 @@
         <div class="text-center">
           <!-- HOVER-ONLY POPOVER (Bootstrap-Vue-Next - this works) -->
           <b-button id="popover-hover" variant="warning" class="me-2 mb-2"> Hover for Popover </b-button>
-          <b-popover target="popover-hover" title="Hover Trigger" triggers="hover" placement="top">
+          <b-popover target="popover-hover" title="Hover Trigger" hover placement="top">
             This popover appears on <strong>HOVER</strong> only!
           </b-popover>
 
@@ -158,9 +157,9 @@
             ref="manualPopover"
             target="popover-manual"
             title="Manual Control"
-            triggers="manual"
+            manual
             placement="top"
-            :show="showManualPopover"
+            v-model="showManualPopover"
           >
             This popover is controlled <strong>manually via JavaScript</strong>. Click the button to toggle it on/off.
           </b-popover>
@@ -193,18 +192,12 @@
         <div class="alert alert-info mt-3">
           <h6 class="mb-2">💡 Implementation Guide:</h6>
           <ul class="mb-0">
-            <li><strong>Hover behavior:</strong> <code>triggers="hover"</code> - Best for tooltips and quick info</li>
+            <li><strong>Hover behavior:</strong> <code>hover</code> - Best for tooltips and quick info</li>
+            <li><strong>Click behavior:</strong> <code>click</code> - Good for interactive content and forms</li>
             <li>
-              <strong>Click behavior:</strong> <code>triggers="click"</code> - Good for interactive content and forms
+              <strong>Focus behavior:</strong> <code>focus</code> - Great for accessibility and keyboard navigation
             </li>
-            <li>
-              <strong>Focus behavior:</strong> <code>triggers="focus"</code> - Great for accessibility and keyboard
-              navigation
-            </li>
-            <li>
-              <strong>Manual control:</strong> <code>triggers="manual" :show="variable"</code> - For complex
-              interactions
-            </li>
+            <li><strong>Manual control:</strong> <code>manual v-model="variable"</code> - For complex interactions</li>
           </ul>
         </div>
       </div>
@@ -223,7 +216,7 @@ export default {
   data() {
     return {
       heading: 'Tooltips & Popovers',
-      subheading: 'These Vue components are used to add interaction or extra information for your app\'s content.',
+      subheading: "These Vue components are used to add interaction or extra information for your app's content.",
       icon: 'pe-7s-note2 icon-gradient bg-happy-fisher',
       showManualPopover: false,
       showClickTooltip: false,
@@ -262,7 +255,21 @@ export default {
       ]
     }
   },
+  mounted() {
+    document.addEventListener('keydown', this.closeOnEscape)
+  },
+  beforeUnmount() {
+    document.removeEventListener('keydown', this.closeOnEscape)
+  },
   methods: {
+    closeOnEscape(event) {
+      if (event.key !== 'Escape') return
+      this.showClickTooltip = false
+      this.showBasicPopover = false
+      this.showHtmlPopover = false
+      this.showClickPopover = false
+      this.placements.forEach(this.closePlacementPopover)
+    },
     toggleManualPopover() {
       this.showManualPopover = !this.showManualPopover
     },
@@ -321,6 +328,11 @@ export default {
 </script>
 
 <style scoped>
+/* The hover lift of the cards would tie the fixed .popover-backdrop to the card instead of the window */
+.main-card:hover {
+  transform: none;
+}
+
 /* Custom button spacing */
 .btn {
   margin: 0.25rem;

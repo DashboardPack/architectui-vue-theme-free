@@ -2,10 +2,13 @@
 // BOOTSTRAP 5 WITH CUSTOM THEME
 // =====================================
 
-// 1. Include our custom Bootstrap 5 theme variables
+// 1. Bootstrap functions: the theme variables call to-rgb()
+@import 'bootstrap/scss/functions';
+
+// 2. Include our custom Bootstrap 5 theme variables
 @import 'scss/bootstrap-custom';
 
-// 2. Import complete Bootstrap 5 SCSS (handles all dependencies)
+// 3. Import complete Bootstrap 5 SCSS (handles all dependencies)
 @import 'bootstrap/scss/bootstrap';
 
 body {

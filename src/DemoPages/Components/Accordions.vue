@@ -13,7 +13,7 @@
           <b-card-body>
             <p class="text-muted mb-3">Basic collapse functionality with toggle buttons.</p>
             <b-button @click="toggleCollapse('collapse1')" variant="primary" class="mb-3">
-              <i class="fas fa-chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse1 }"></i>
+              <font-awesome-icon icon="chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse1 }" />
               Toggle Collapse
             </b-button>
             <b-collapse :visible="collapseStates.collapse1" id="collapse1">
@@ -23,7 +23,7 @@
                   other components.
                 </p>
                 <b-button @click="toggleCollapse('collapse1_inner')" size="sm" variant="outline-primary">
-                  <i class="fas fa-chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse1_inner }"></i>
+                  <font-awesome-icon icon="chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse1_inner }" />
                   Toggle Nested Collapse
                 </b-button>
                 <b-collapse :visible="collapseStates.collapse1_inner" id="collapse1_inner" class="mt-2">
@@ -46,7 +46,7 @@
           <b-card-body>
             <p class="text-muted mb-3">Control multiple collapse elements simultaneously.</p>
             <b-button @click="toggleMultipleCollapse(['collapseA', 'collapseB'])" variant="success" class="mb-3">
-              <i class="fas fa-expand-alt"></i>
+              <font-awesome-icon icon="expand-alt" />
               Toggle Both Sections
             </b-button>
             <b-collapse :visible="collapseStates.collapseA" id="collapseA" class="mb-2">
@@ -86,7 +86,7 @@
           <b-card-body>
             <p class="text-muted mb-3">Collapse element that starts in the open state.</p>
             <b-button @click="toggleCollapse('collapse3')" variant="warning" class="mb-3">
-              <i class="fas fa-chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse3 }"></i>
+              <font-awesome-icon icon="chevron-down" :class="{ 'fa-rotate-180': collapseStates.collapse3 }" />
               Toggle (Starts Open)
             </b-button>
             <b-collapse :visible="collapseStates.collapse3" id="collapse3">
@@ -128,13 +128,14 @@
                   >
                     <div class="ps-3 pe-3 py-2 d-flex justify-content-between align-items-center">
                       <div>
-                        <i class="fas fa-star text-warning me-2"></i>
+                        <font-awesome-icon icon="star" class="text-warning me-2" />
                         <strong>Getting Started</strong>
                       </div>
-                      <i
-                        class="fas fa-chevron-down accordion-arrow"
+                      <font-awesome-icon
+                        icon="chevron-down"
+                        class="accordion-arrow"
                         :class="{ 'fa-rotate-180': accordionStates.accordion1 }"
-                      ></i>
+                      />
                     </div>
                   </b-button>
                 </b-card-header>
@@ -161,13 +162,14 @@
                   >
                     <div class="ps-3 pe-3 py-2 d-flex justify-content-between align-items-center">
                       <div>
-                        <i class="fas fa-cog text-primary me-2"></i>
+                        <font-awesome-icon icon="cog" class="text-primary me-2" />
                         <strong>Configuration</strong>
                       </div>
-                      <i
-                        class="fas fa-chevron-down accordion-arrow"
+                      <font-awesome-icon
+                        icon="chevron-down"
+                        class="accordion-arrow"
                         :class="{ 'fa-rotate-180': accordionStates.accordion2 }"
-                      ></i>
+                      />
                     </div>
                   </b-button>
                 </b-card-header>
@@ -194,13 +196,14 @@
                   >
                     <div class="ps-3 pe-3 py-2 d-flex justify-content-between align-items-center">
                       <div>
-                        <i class="fas fa-code text-success me-2"></i>
+                        <font-awesome-icon icon="code" class="text-success me-2" />
                         <strong>Code Example</strong>
                       </div>
-                      <i
-                        class="fas fa-chevron-down accordion-arrow"
+                      <font-awesome-icon
+                        icon="chevron-down"
+                        class="accordion-arrow"
                         :class="{ 'fa-rotate-180': accordionStates.accordion3 }"
-                      ></i>
+                      />
                     </div>
                   </b-button>
                 </b-card-header>

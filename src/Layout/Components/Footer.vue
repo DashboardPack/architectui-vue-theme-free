@@ -155,7 +155,8 @@ export default defineComponent({
   margin-top: 0 !important;
   margin-bottom: 8px !important;
   z-index: 1050 !important;
-  min-width: 180px;
+  width: auto !important;
+  min-width: 180px !important;
   border: 1px solid rgba(0, 0, 0, 0.125);
   border-radius: 0.375rem;
   box-shadow: 0 -0.5rem 1rem rgba(0, 0, 0, 0.15);
@@ -254,7 +255,7 @@ export default defineComponent({
   .app-footer :deep(.dropdown-menu) {
     right: auto !important;
     left: 0 !important;
-    min-width: 160px;
+    min-width: 160px !important;
   }
 }
 </style>

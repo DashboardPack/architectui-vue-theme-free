@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 export default createRouter({
-  history: createWebHistory(import.meta.env.PROD ? '/architectui-vue-free/' : '/'),
+  history: createWebHistory(import.meta.env.BASE_URL),
   scrollBehavior() {
     return { top: 0, behavior: 'smooth' }
   },
@@ -160,6 +160,13 @@ export default createRouter({
       path: '/charts/chartjs',
       name: 'chartjs',
       component: () => import('../DemoPages/Charts/Chartjs.vue')
+    },
+
+    // Unknown addresses open the dashboard
+
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
     }
   ]
 })

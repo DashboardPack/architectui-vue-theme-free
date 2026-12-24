@@ -58,7 +58,7 @@
         </div>
 
         <!-- Register Form -->
-        <form>
+        <form @submit.prevent="$router.push('/')">
           <div class="row">
             <div class="col-md-6 mb-3">
               <label for="email" class="form-label text-dark fw-medium mb-2">Email address</label>
@@ -105,14 +105,14 @@
           </div>
 
           <div class="d-grid mb-4">
-            <b-button variant="success" size="lg" class="fw-medium py-3"> Create Account </b-button>
+            <b-button type="submit" variant="success" size="lg" class="fw-medium py-3"> Create Account </b-button>
           </div>
 
           <div class="text-center">
             <span class="text-secondary">Already have an account? </span>
-            <b-link href="javascript:void(0);" class="text-success text-decoration-none fw-medium"> Sign in </b-link>
+            <b-link to="/pages/login-boxed" class="text-success text-decoration-none fw-medium"> Sign in </b-link>
             <span class="text-secondary mx-2">|</span>
-            <b-link href="javascript:void(0);" class="text-primary text-decoration-none fw-medium">
+            <b-link to="/pages/forgot-password-boxed" class="text-primary text-decoration-none fw-medium">
               Forgot password?
             </b-link>
           </div>

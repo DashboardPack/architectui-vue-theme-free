@@ -52,7 +52,6 @@ export default defineConfig({
           'legacy-js-api',
           'import',
           'global-builtin',
-          'mixed-decls',
           'color-functions',
           'slash-div',
           'if-function'
