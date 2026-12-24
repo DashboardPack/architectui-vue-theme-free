@@ -1,6 +1,6 @@
 {
   "name": "architectui-vue-free",
-  "version": "2.3.2",
+  "version": "2.3.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -27,40 +27,40 @@
     "@popperjs/core": "^2.11.8",
     "animate-sass": "^0.8.2",
     "bootstrap": "^5.3.9",
-    "bootstrap-vue-next": "^1.2.4",
-    "chart.js": "^4.6.1",
+    "bootstrap-vue-next": "^1.5.1",
+    "chart.js": "^4.6.3",
     "leaflet": "^1.9.4",
     "pe7-icon": "^1.0.4",
     "perfect-scrollbar": "^1.5.6",
-    "pinia": "^4.1.0",
-    "vue": "^3.5.45",
-    "vue-chartjs": "^5.3.4",
-    "vue-router": "^5.5.1",
+    "pinia": "^4.1.1",
+    "vue": "^3.5.48",
+    "vue-chartjs": "^5.3.7",
+    "vue-router": "^5.7.6",
     "vue-sidebar-menu": "^5.9.1",
     "vue3-perfect-scrollbar": "^2.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.72.2",
-    "@typescript-eslint/parser": "^8.72.2",
-    "@vitejs/plugin-vue": "^6.0.11",
-    "@vitejs/plugin-vue-jsx": "^5.1.6",
-    "@vitest/ui": "^5.1.0",
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "@vitejs/plugin-vue-jsx": "^5.1.8",
+    "@vitest/ui": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
-    "autoprefixer": "^10.6.2",
-    "eslint": "^10.15.0",
-    "eslint-plugin-vue": "^10.12.1",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
     "husky": "^9.1.7",
-    "jsdom": "^31.0.1",
-    "lint-staged": "^17.6.1",
-    "postcss": "^8.5.33",
-    "prettier": "^3.10.1",
-    "sass": "^1.108.2",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.3",
+    "sass": "^1.109.0",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.0",
-    "vue-tsc": "^3.3.14"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.4"
   },
   "overrides": {
     "postcss": "$postcss",
@@ -73,7 +73,7 @@
     }
   },
   "engines": {
-    "node": ">=22"
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
   "postcss": {
     "plugins": {

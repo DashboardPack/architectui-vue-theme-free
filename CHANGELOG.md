@@ -5,6 +5,28 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.3] - 2026-12-24 - **Security Patch & Dependency Refresh**
+
+### 🔒 **Security**
+
+- **`npm audit`: 2 vulnerabilities → 0.** `cross-spawn` (critical) and `minimatch` (low) move to patched releases. Both are used by the development tools only and were never part of the built site.
+
+### ⬆️ **Changed**
+
+- **Dependencies refreshed**: Vue 3.5.48, Vue Router 5.7, Pinia 4.1.1, Bootstrap-Vue-Next 1.5, Chart.js 4.6.3, vue-chartjs 5.3.7, Vite 8.4, Vitest 5.1.2, Sass 1.109, ESLint 10.17, Prettier 3.10.3, typescript-eslint 8.77, vue-tsc 3.4.
+- **Node.js**: `engines` now states what the installed tools need: 22.22.2 or newer in the 22 line, 24.15 or newer in the 24 line, or 26 and newer. It said `>=22` before, which let the install start on versions that jsdom and lint-staged reject.
+- **Kept deliberately**: TypeScript stays on 6.0.3 (typescript-eslint 8 supports TypeScript `<6.1`), and Sass stays on 1.x (Bootstrap 5.3.9 does not compile with Sass 2).
+
+### 🐛 **Fixed**
+
+- **Router base path**: the router now takes its base from Vite (`import.meta.env.BASE_URL`). Changing `base` in `vite.config.ts` is enough to host the template in another folder; the path no longer has to be repeated in `src/router/index.js`.
+- **README**: version numbers, file names (`vite.config.ts`, `eslint.config.js`) and requirements match the project again.
+
+### ✅ **Verification**
+
+- All 26 routes loaded in Chromium at 1440px and 390px from the production build: no console errors, no failed requests, no horizontal overflow; screenshots are identical to the 2.3.2 build.
+- `npm audit` — 0 vulnerabilities; type-check, lint, build and 8 unit tests pass.
+
 ## [2.3.2] - 2026-11-16 - **Bootstrap 5.3.9 & Dependency Refresh**
 
 ### ⬆️ **Changed**

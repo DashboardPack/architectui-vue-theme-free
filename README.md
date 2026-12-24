@@ -1,4 +1,4 @@
-# ArchitectUI Vue 3 Admin Dashboard v2.3.2
+# ArchitectUI Vue 3 Admin Dashboard v2.3.3
 
 ![ArchitectUI Vue 3 Preview](architectui-vue-free-preview.webp)
 
@@ -8,11 +8,17 @@
 
 ## 🚀 **Vue 3 Modernization Complete**
 
-**Last Updated**: November 16, 2026
+**Last Updated**: December 24, 2026
 
 This template has been **completely modernized** and enhanced with significant improvements:
 
-### **Latest Enhancements (November 2026)**
+### **Latest Enhancements (December 2026)**
+
+- **Dependencies Refreshed**: Bootstrap-Vue-Next 1.5, Vue 3.5.48, Vue Router 5.7, Vite 8.4, Chart.js 4.6.3, ESLint 10.17, sass 1.109, vue-tsc 3.4. `npm audit` is clean again.
+- **Requires Node.js 22.22.2+, 24.15+ or 26+**.
+- **One place for the deploy path**: change `base` in `vite.config.ts`; the router follows it.
+
+### **Previous Enhancements (November 2026)**
 
 - **Bootstrap 5.3.9** and **Bootstrap-Vue-Next 1.2** (major upgrade, all demo components verified).
 - **Dependencies Refreshed**: Vue 3.5.45, Vue Router 5.5, Pinia 4.1, Vite 8.3.8, Vitest 5, jsdom 31, Chart.js 4.6, ESLint 10.15, Prettier 3.10, sass 1.108, vue-tsc 3.3.14. `npm audit` is clean. TypeScript stays on 6.0.3 until `vue-tsc` and typescript-eslint support TypeScript 7.
@@ -41,15 +47,15 @@ This template has been **completely modernized** and enhanced with significant i
 ### **Core Modernization Features**
 
 - ✅ **Zero vulnerabilities** - all dependencies at latest secure versions
-- ✅ **Vue 3.5.40** with latest features and optimizations
-- ✅ **Modern build system** with Vite 8.2
+- ✅ **Vue 3.5** with latest features and optimizations
+- ✅ **Modern build system** with Vite 8.4
 - ✅ **Vue 3 Composition API** throughout key components
 - ✅ **Pinia 4.x** for state management
-- ✅ **Bootstrap 5.3** integration with BootstrapVueNext 1.2
+- ✅ **Bootstrap 5.3** integration with BootstrapVueNext 1.5
 - ✅ **Chart.js 4.x** with modern API usage
 - ✅ **FontAwesome 7.3** with tree-shaking optimization
 - ✅ **TypeScript 6** with paths-based module resolution
-- ✅ **Vitest 4** for modern testing
+- ✅ **Vitest 5** for modern testing
 - ✅ **Professional styling** with original design integrity maintained
 
 ## 📊 **Key Features**
@@ -90,24 +96,24 @@ This template has been **completely modernized** and enhanced with significant i
 
 | Technology       | Version | Purpose             |
 | ---------------- | ------- | ------------------- |
-| Vue.js           | 3.5.45  | Frontend framework  |
-| Vue Router       | 5.5.1   | Client-side routing |
-| Pinia            | 4.1.0   | State management    |
-| Vite             | 8.3.8   | Build tool          |
+| Vue.js           | 3.5.48  | Frontend framework  |
+| Vue Router       | 5.7.6   | Client-side routing |
+| Pinia            | 4.1.1   | State management    |
+| Vite             | 8.4.6   | Build tool          |
 | Bootstrap        | 5.3.9   | CSS framework       |
-| BootstrapVueNext | 1.2.4   | Vue 3 components    |
-| Chart.js         | 4.6.1   | Data visualization  |
+| BootstrapVueNext | 1.5.1   | Vue 3 components    |
+| Chart.js         | 4.6.3   | Data visualization  |
 | FontAwesome      | 7.3.1   | Icons               |
 | TypeScript       | 6.0.3   | Type safety         |
-| Vitest           | 5.1.0   | Testing framework   |
-| jsdom            | 31.0.1  | DOM simulation      |
-| ESLint           | 10.15.0 | Code quality        |
+| Vitest           | 5.1.2   | Testing framework   |
+| jsdom            | 31.3.0  | DOM simulation      |
+| ESLint           | 10.17.0 | Code quality        |
 
 ## 🚀 **Getting Started**
 
 ### **Prerequisites**
 
-- Node.js 22+
+- Node.js 22.22.2+, 24.15+ or 26+
 - npm 9+ or yarn 1.22+
 
 ### **Installation**
@@ -205,11 +211,11 @@ uiStore.toggleSidebar()
 
 ### **Vite Configuration**
 
-The project uses Vite for fast development and optimized builds. Configuration is in `vite.config.js`.
+The project uses Vite for fast development and optimized builds. Configuration is in `vite.config.ts`. To deploy under another path, change `base` there (`/` for a domain root); the router uses the same value.
 
 ### **ESLint Configuration**
 
-Code quality is enforced with ESLint. Configuration is in `.eslintrc.js`.
+Code quality is enforced with ESLint. Configuration is in `eslint.config.js`.
 
 ### **Store Configuration**
 
@@ -217,9 +223,9 @@ Pinia stores are configured in `src/stores/index.js` with persistence and devtoo
 
 ## 🚦 **Migration Guide**
 
-This template has been migrated from Vue 2 to Vue 3.5.17. Key changes include:
+This template has been migrated from Vue 2 to Vue 3.5. Key changes include:
 
-### **Vue 3.5.17 Features**
+### **Vue 3.5 Features**
 
 - **Composition API**: Modern reactive patterns with latest optimizations
 - **defineComponent**: Better TypeScript support
@@ -229,7 +235,7 @@ This template has been migrated from Vue 2 to Vue 3.5.17. Key changes include:
 
 ### **Breaking Changes Addressed**
 
-- Updated all dependencies to Vue 3.5.17 compatible versions
+- Updated all dependencies to Vue 3.5 compatible versions
 - Migrated BootstrapVue to Bootstrap 5 + BootstrapVueNext
 - Replaced Vuex with Pinia
 - Updated FontAwesome integration
