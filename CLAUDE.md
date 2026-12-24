@@ -90,7 +90,7 @@ FontAwesome is likewise tree-shaken: each icon must be **both imported and passe
 
 - **Vite config**: [vite.config.ts](vite.config.ts) - Includes manual chunk splitting for vendor, bootstrap, charts, and icons
 - **Vitest config**: [vitest.config.ts](vitest.config.ts) - Test setup with jsdom environment
-- **Production base path**: `/architectui-vue-free/` — set in **both** [vite.config.ts](vite.config.ts) `base` and the router's `createWebHistory` ([src/router/index.js](src/router/index.js)), applied only when `NODE_ENV === 'production'` / `import.meta.env.PROD`. Keep the two in sync (GitHub Pages deployment).
+- **Production base path**: `/architectui-vue-free/` — set in [vite.config.ts](vite.config.ts) `base`, applied only when `NODE_ENV === 'production'`. The router ([src/router/index.js](src/router/index.js)) reads it from `import.meta.env.BASE_URL`.
 
 ### Key Directories
 
