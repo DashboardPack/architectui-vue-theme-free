@@ -192,7 +192,7 @@
               Top Products
             </div>
             <div class="btn-actions-pane-right">
-              <b-dropdown variant="link" no-caret right size="sm">
+              <b-dropdown variant="link" no-caret placement="bottom-end" size="sm">
                 <template #button-content>
                   <font-awesome-icon icon="ellipsis-vertical" />
                 </template>

@@ -18,7 +18,7 @@
             :img-src="slide.image"
             :caption="slide.caption"
             :text="slide.text"
-            :alt="slide.alt"
+            :img-alt="slide.alt"
           >
             <div v-if="slide.customContent" v-html="slide.customContent"></div>
           </b-carousel-slide>

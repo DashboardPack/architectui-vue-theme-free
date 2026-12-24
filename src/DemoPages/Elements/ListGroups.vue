@@ -129,7 +129,7 @@
                     <div class="widget-content-left me-3">
                       <div class="icon-wrapper border-light rounded m-0">
                         <div class="icon-wrapper-bg bg-light"></div>
-                        <i class="lnr-cog icon-gradient bg-happy-itmeo"></i>
+                        <i class="pe-7s-config icon-gradient bg-happy-itmeo"></i>
                       </div>
                     </div>
                     <div class="widget-content-left">
@@ -218,7 +218,12 @@
                     </div>
                     <div class="widget-content-right widget-content-actions">
                       <div class="d-inline-block">
-                        <b-dropdown toggle-class="btn-icon btn-icon-only" right variant="link" no-caret>
+                        <b-dropdown
+                          toggle-class="btn-icon btn-icon-only"
+                          placement="bottom-end"
+                          variant="link"
+                          no-caret
+                        >
                           <template v-slot:button-content>
                             <span><i class="pe-7s-menu btn-icon-wrapper"></i></span>
                           </template>
@@ -479,7 +484,7 @@
                       <div class="widget-content-left me-3">
                         <div class="icon-wrapper border-light rounded m-0">
                           <div class="icon-wrapper-bg bg-light"></div>
-                          <i class="lnr-cog icon-gradient bg-happy-itmeo"></i>
+                          <i class="pe-7s-config icon-gradient bg-happy-itmeo"></i>
                         </div>
                       </div>
                       <div class="widget-content-left">
@@ -607,7 +612,9 @@
             <div class="card-body">
               <h5 class="card-title">List group disabled items</h5>
               <ul class="list-group">
-                <a href="javascript:void(0);" class="list-group-item list-group-item-action disabled">Cras justo odio</a>
+                <a href="javascript:void(0);" class="list-group-item list-group-item-action disabled"
+                  >Cras justo odio</a
+                >
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Dapibus ac facilisis in</a>
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Morbi leo risus</a>
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Porta ac consectetur ac</a>
@@ -621,7 +628,9 @@
             <div class="card-body">
               <h5 class="card-title">List group without border</h5>
               <ul class="list-group list-group-flush">
-                <a href="javascript:void(0);" class="list-group-item list-group-item-action disabled">Cras justo odio</a>
+                <a href="javascript:void(0);" class="list-group-item list-group-item-action disabled"
+                  >Cras justo odio</a
+                >
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Dapibus ac facilisis in</a>
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Morbi leo risus</a>
                 <a href="javascript:void(0);" class="list-group-item list-group-item-action">Porta ac consectetur ac</a>
