@@ -37,6 +37,7 @@
                   <h6>Google Maps Active</h6>
                   <p class="mb-0">Google Maps is successfully configured and ready to use.</p>
                 </div>
+                <div v-show="mapLoaded" ref="googleMap" class="google-map mt-3"></div>
               </div>
             </b-card-body>
           </b-card>
@@ -167,18 +168,20 @@ L.marker([51.5, -0.09]).addTo(map)
               </ul>
 
               <h6 class="mb-3">Environment Setup:</h6>
-              <pre class="bg-light p-3 rounded small"><code>// .env file
-VUE_APP_GOOGLE_MAPS_API_KEY=your_api_key_here</code></pre>
+              <pre class="bg-light p-3 rounded small"><code>// .env.local file
+VITE_GOOGLE_MAPS_API_KEY=your_api_key_here</code></pre>
 
               <h6 class="mb-3">Code Example:</h6>
-              <pre class="bg-light p-3 rounded small"><code>import { Loader } from '@googlemaps/js-api-loader';
+              <pre
+                class="bg-light p-3 rounded small"
+              ><code>import { setOptions, importLibrary } from '@googlemaps/js-api-loader';
 
-const loader = new Loader({
-  apiKey: process.env.VUE_APP_GOOGLE_MAPS_API_KEY,
-  version: "weekly"
+setOptions({
+  key: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
+  v: "weekly"
 });
 
-const { Map } = await loader.importLibrary("maps");
+const { Map } = await importLibrary("maps");
 const map = new Map(document.getElementById("map"), {
   center: { lat: -34.397, lng: 150.644 },
   zoom: 8
@@ -277,6 +280,7 @@ const map = new Map(document.getElementById("map"), {
 <script>
 import PageTitle from '../../Layout/Components/PageTitle.vue'
 import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png'
 import markerIcon from 'leaflet/dist/images/marker-icon.png'
 import markerShadow from 'leaflet/dist/images/marker-shadow.png'
@@ -289,6 +293,8 @@ L.Icon.Default.mergeOptions({
   iconUrl: markerIcon,
   shadowUrl: markerShadow
 })
+
+let googleMapsReady = false
 
 export default {
   components: {
@@ -385,7 +391,7 @@ export default {
     },
 
     async initializeMap() {
-      const apiKey = process.env.VUE_APP_GOOGLE_MAPS_API_KEY
+      const apiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
 
       if (!apiKey) {
         this.mapError = true
@@ -394,18 +400,27 @@ export default {
 
       try {
         // Dynamic import of Google Maps loader
-        const { Loader } = await import('@googlemaps/js-api-loader')
+        const { setOptions, importLibrary } = await import('@googlemaps/js-api-loader')
 
-        const loader = new Loader({
-          apiKey: apiKey,
-          version: 'weekly',
-          libraries: ['maps', 'marker']
-        })
+        // The options can be set only once, before the first library is loaded
+        if (!googleMapsReady) {
+          setOptions({ key: apiKey, v: 'weekly' })
+          googleMapsReady = true
+        }
 
-        const { Map } = await loader.importLibrary('maps')
-        const { AdvancedMarkerElement } = await loader.importLibrary('marker')
+        const { Map } = await importLibrary('maps')
+        const { AdvancedMarkerElement } = await importLibrary('marker')
 
-        const map = new Map(document.getElementById('google-map'), {
+        // Show the container first: a map needs the size of a visible element
+        this.mapLoaded = true
+        this.mapError = false
+        await this.$nextTick()
+
+        // The visitor may have left the page while the libraries were loading
+        const container = this.$refs.googleMap
+        if (!container) return
+
+        const map = new Map(container, {
           center: this.mapConfig.center,
           zoom: this.mapConfig.zoom,
           mapId: 'DEMO_MAP_ID'
@@ -419,9 +434,6 @@ export default {
             title: markerData.title
           })
         })
-
-        this.mapLoaded = true
-        this.mapError = false
       } catch (_error) {
         this.mapError = true
         this.mapLoaded = false
@@ -432,8 +444,6 @@ export default {
 </script>
 
 <style scoped>
-@import 'leaflet/dist/leaflet.css';
-
 .map-watermark {
   position: absolute;
   top: 10px;
@@ -448,6 +458,11 @@ export default {
 
 #demo-map {
   border: 2px solid #e9ecef;
+}
+
+.google-map {
+  width: 100%;
+  height: 400px;
 }
 
 .leaflet-control-watermark {
