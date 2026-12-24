@@ -40,7 +40,7 @@
         </div>
 
         <!-- Login Form -->
-        <form>
+        <form @submit.prevent="$router.push('/')">
           <div class="mb-4">
             <label for="email" class="form-label text-dark fw-medium mb-2">Email address</label>
             <b-form-input id="email" type="email" size="lg" placeholder="Enter your email" class="py-3" required />
@@ -60,18 +60,18 @@
 
           <div class="d-flex justify-content-between align-items-center mb-4">
             <b-form-checkbox id="remember" class="text-secondary"> Remember me </b-form-checkbox>
-            <b-link href="javascript:void(0);" class="text-primary text-decoration-none fw-medium">
+            <b-link to="/pages/forgot-password-boxed" class="text-primary text-decoration-none fw-medium">
               Forgot password?
             </b-link>
           </div>
 
           <div class="d-grid mb-4">
-            <b-button variant="primary" size="lg" class="fw-medium py-3"> Sign in to Dashboard </b-button>
+            <b-button type="submit" variant="primary" size="lg" class="fw-medium py-3"> Sign in to Dashboard </b-button>
           </div>
 
           <div class="text-center">
             <span class="text-secondary">Don't have an account? </span>
-            <b-link href="javascript:void(0);" class="text-primary text-decoration-none fw-medium">
+            <b-link to="/pages/register-boxed" class="text-primary text-decoration-none fw-medium">
               Sign up now
             </b-link>
           </div>

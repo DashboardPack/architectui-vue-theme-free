@@ -199,7 +199,7 @@
           <div class="main-card mb-3 card">
             <div class="card-body">
               <h5 class="card-title">Checkbox Buttons</h5>
-              <template>
+              <div>
                 <div class="text-center">
                   <b-form-checkbox-group
                     buttons
@@ -220,7 +220,7 @@
                   <div class="divider" />
                   <b-form-checkbox-group buttons v-model="selected" stacked :options="options"></b-form-checkbox-group>
                 </div>
-              </template>
+              </div>
             </div>
           </div>
         </b-col>
@@ -228,7 +228,7 @@
           <div class="main-card mb-3 card">
             <div class="card-body">
               <h5 class="card-title">Radio Buttons</h5>
-              <template>
+              <div>
                 <div class="text-center">
                   <b-form-radio-group
                     id="btnradios1"
@@ -257,7 +257,7 @@
                     name="radioBtnStacked"
                   />
                 </div>
-              </template>
+              </div>
             </div>
           </div>
         </b-col>
@@ -288,7 +288,7 @@ export default {
     selected2: 'radio1',
     options2: [
       { text: 'Radio 1', value: 'radio1' },
-      { text: 'Radio 3', value: 'radio2' },
+      { text: 'Radio 2', value: 'radio2' },
       { text: 'Radio 3 (disabled)', value: 'radio3', disabled: true },
       { text: 'Radio 4', value: 'radio4' }
     ]

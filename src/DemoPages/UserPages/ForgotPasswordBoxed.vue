@@ -60,7 +60,7 @@
         </div>
 
         <!-- Recovery Form -->
-        <form>
+        <form @submit.prevent="$router.push('/pages/login-boxed')">
           <div class="mb-4">
             <label for="recovery-email" class="form-label text-dark fw-medium mb-2">Email address</label>
             <b-form-input
@@ -74,17 +74,19 @@
           </div>
 
           <div class="d-grid mb-4">
-            <b-button variant="warning" size="lg" class="fw-medium py-3"> Send Recovery Instructions </b-button>
+            <b-button type="submit" variant="warning" size="lg" class="fw-medium py-3">
+              Send Recovery Instructions
+            </b-button>
           </div>
 
           <div class="text-center">
             <span class="text-secondary">Remember your password? </span>
-            <b-link href="javascript:void(0);" class="text-primary text-decoration-none fw-medium"> Sign in </b-link>
+            <b-link to="/pages/login-boxed" class="text-primary text-decoration-none fw-medium"> Sign in </b-link>
           </div>
 
           <div class="text-center mt-3">
             <span class="text-secondary">Don't have an account? </span>
-            <b-link href="javascript:void(0);" class="text-success text-decoration-none fw-medium">
+            <b-link to="/pages/register-boxed" class="text-success text-decoration-none fw-medium">
               Sign up now
             </b-link>
           </div>
