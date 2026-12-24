@@ -11,40 +11,40 @@
 
       <!-- BootstrapVueNext Modals -->
       <!-- Default Modal -->
-      <b-modal ref="modal1" id="modal1" title="BootstrapVueNext Modal" hide-footer :z-index="1055">
+      <b-modal ref="modal1" id="modal1" title="BootstrapVueNext Modal">
         <p class="my-4">Hello from BootstrapVueNext modal!</p>
-        <template #modal-footer>
+        <template #footer>
           <div class="w-100">
             <div class="float-end">
               <b-button variant="secondary" size="sm" class="me-2" @click="$refs.modal1.hide()"> Close </b-button>
-              <b-button variant="primary" size="sm">Save changes</b-button>
+              <b-button variant="primary" size="sm" @click="$refs.modal1.hide()">Save changes</b-button>
             </div>
           </div>
         </template>
       </b-modal>
 
       <!-- Large Modal -->
-      <b-modal ref="modallg" id="modallg" title="Large Modal" hide-footer size="lg" :z-index="1055">
+      <b-modal ref="modallg" id="modallg" title="Large Modal" size="lg">
         <p>Hello Large Modal!</p>
         <p>This is a large modal with more content space. You can add forms, tables, or any other content here.</p>
-        <template #modal-footer>
+        <template #footer>
           <div class="w-100">
             <div class="float-end">
               <b-button variant="secondary" size="sm" class="me-2" @click="$refs.modallg.hide()"> Close </b-button>
-              <b-button variant="primary" size="sm">Save changes</b-button>
+              <b-button variant="primary" size="sm" @click="$refs.modallg.hide()">Save changes</b-button>
             </div>
           </div>
         </template>
       </b-modal>
 
       <!-- Small Modal -->
-      <b-modal ref="modalsm" id="modalsm" title="Small Modal" hide-footer size="sm" :z-index="1055">
+      <b-modal ref="modalsm" id="modalsm" title="Small Modal" size="sm">
         <p>Hello Small Modal!</p>
-        <template #modal-footer>
+        <template #footer>
           <div class="w-100">
             <div class="float-end">
               <b-button variant="secondary" size="sm" class="me-2" @click="$refs.modalsm.hide()"> Close </b-button>
-              <b-button variant="primary" size="sm">Save</b-button>
+              <b-button variant="primary" size="sm" @click="$refs.modalsm.hide()">Save</b-button>
             </div>
           </div>
         </template>
