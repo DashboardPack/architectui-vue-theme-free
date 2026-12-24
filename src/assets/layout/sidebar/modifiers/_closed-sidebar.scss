@@ -97,10 +97,16 @@
       .v-sidebar-menu {
         padding: 0 $layout-spacer-x $layout-spacer-x;
 
-        .vsm-arrow,
-        .vsm-title,
-        .sidebar-menu-badge {
+        .vsm-arrow {
           display: block;
+        }
+
+        .vsm-title {
+          display: inline;
+        }
+
+        .sidebar-menu-badge {
+          display: inline-block;
         }
 
         .vsm-header {
