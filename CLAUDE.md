@@ -82,7 +82,7 @@ uiStore.setTheme('dark')
 
 ### Component Registration
 
-BootstrapVueNext components are imported and registered **individually** in [main.js](src/main.js) with kebab-case names (e.g., `<b-button>`, `<b-modal>`) — the full plugin is not installed. **To use a `<b-*>` component not already in the list, import it and add an `app.component(...)` line in main.js**, otherwise it silently renders as an unknown element.
+BootstrapVueNext components are imported and registered **individually** in [main.js](src/main.js) with kebab-case names (e.g., `<b-button>`, `<b-modal>`) — the full plugin is not installed. **To use a `<b-*>` component not already in the list, import it and add an `app.component(...)` line in main.js**, otherwise it silently renders as an unknown element. `tests/templates.test.ts` fails when a template uses a component, prop or icon that is not available.
 
 FontAwesome is likewise tree-shaken: each icon must be **both imported and passed to `library.add(...)`** in main.js before `<font-awesome-icon :icon="['fas', 'icon-name']" />` will resolve it.
 
