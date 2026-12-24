@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.3.3] - 2026-12-24 - **Security Patch & Dependency Refresh**
+## [2.3.3] - 2026-12-24 - **Security Patch, Dependency Refresh & Demo Page Repairs**
 
 ### 🔒 **Security**
 
@@ -14,18 +14,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### ⬆️ **Changed**
 
 - **Dependencies refreshed**: Vue 3.5.48, Vue Router 5.7, Pinia 4.1.1, Bootstrap-Vue-Next 1.5, Chart.js 4.6.3, vue-chartjs 5.3.7, Vite 8.4, Vitest 5.1.2, Sass 1.109, ESLint 10.17, Prettier 3.10.3, typescript-eslint 8.77, vue-tsc 3.4.
+- **Escape closes tooltips and popovers.** This comes with Bootstrap-Vue-Next 1.5 and applies to every `<b-tooltip>` and `<b-popover>` that opens on hover, click or focus. One with the `manual` prop stays open until your code closes it; `no-auto-close` keeps the others open too.
 - **Node.js**: `engines` now states what the installed tools need: 22.22.2 or newer in the 22 line, 24.15 or newer in the 24 line, or 26 and newer. It said `>=22` before, which let the install start on versions that jsdom and lint-staged reject.
 - **Kept deliberately**: TypeScript stays on 6.0.3 (typescript-eslint 8 supports TypeScript `<6.1`), and Sass stays on 1.x (Bootstrap 5.3.9 does not compile with Sass 2).
 
 ### 🐛 **Fixed**
 
+**Whole template**
+
+- **Background colours**: every Bootstrap `bg-*` colour class was transparent, because Bootstrap's Sass functions were not loaded before its variables. Status badges were white on white, and icon circles and avatars were missing.
+- **Sidebar**: the menu scrolls when it is taller than the window. With a submenu open, the last entries could not be reached by mouse wheel or touch.
+- **Mobile menu**: it closes when you choose an entry or tap next to it.
+- **"HOT" badge**: it was invisible in the sidebar menu and now sits beside its entry.
+- **Dropdown menus on phones**: a menu inside a card opens in the middle of the window; some opened below its lower edge.
+- **Footer menus** are wide enough for their entries, and the calendar tooltip in the header is no longer cut off on phones.
+- **Unknown addresses** lead to the dashboard instead of an empty page.
+- **Components that were used but not registered**: `b-link`, `b-form`, `b-button-group` and `b-card-footer`.
+- **Icons**: 27 Font Awesome icons on the Accordions, Progress Bar and Form Layouts pages were written as CSS classes the template does not load, and two more were missing from the icon library, so none of them showed.
 - **Router base path**: the router now takes its base from Vite (`import.meta.env.BASE_URL`). Changing `base` in `vite.config.ts` is enough to host the template in another folder; the path no longer has to be repeated in `src/router/index.js`.
+
+**Pages**
+
+- **Tooltips & Popovers**: Escape closes the click popovers, as the page says, and so does every click outside. "Toggle Manual Popover" opens with one click each time and no longer opens on hover.
+- **Modals**: the three modals show their own Close and Save changes buttons instead of the library's Cancel and OK.
+- **Maps**: the Leaflet demo map shows its tiles, markers and zoom buttons. The Google Maps example works with the current loader and reads its key from `VITE_GOOGLE_MAPS_API_KEY`.
+- **Regular Tables**: a search started on page 2 shows its matches, sorting covers all rows instead of the visible page, and the "Sortable Columns" option switches sorting off.
+- **Buttons**: the Checkbox Buttons and Radio Buttons cards were empty. A selected outline button is now visible as selected.
+- **Login, Register and Forgot Password**: the links between the pages work, and the buttons lead on to the next page of the demo.
+- **Form Controls**: Submit shows its confirmation, and the inline and stacked checkbox groups are laid out as labelled.
+- **List Groups**: contextual list items show their colours.
+- **Pagination**: the options that hide the ellipsis and the first/last buttons have an effect again.
+- **Carousel**: slide images carry their alternative text.
+
+**Development**
+
+- **`npm run test:coverage`** works; its package `@vitest/coverage-v8` was missing.
+- **`npm run format:check`** passes. ESLint and Prettier asked for different formatting in four files.
 - **README**: version numbers, file names (`vite.config.ts`, `eslint.config.js`) and requirements match the project again.
+
+### 🔁 **If you update an existing project**
+
+- `<b-tooltip>` and `<b-popover>`: use `v-model` instead of `:show` for one that your code opens and closes, otherwise your variable is out of step once it closes by itself. `triggers="…"` has no effect; use the props `hover`, `click`, `focus` or `manual`.
+- Other old BootstrapVue names that have no effect: `right` on dropdowns (now `placement="bottom-end"`), `hide-ellipsis` and `hide-goto-end-buttons` on pagination (now `no-ellipsis`, `no-goto-end-buttons`), `hide-footer` and the `#modal-footer` slot on modals (now `no-footer`, `#footer`).
+- Elements with a `bg-*` class get their colour now. If you added your own colours to make up for the missing ones, check those places.
+- Google Maps: rename `VUE_APP_GOOGLE_MAPS_API_KEY` to `VITE_GOOGLE_MAPS_API_KEY`. Vite puts this key into the built site, so restrict it to your domain in the Google Cloud console.
 
 ### ✅ **Verification**
 
-- All 26 routes loaded in Chromium at 1440px and 390px from the production build: no console errors, no failed requests, no horizontal overflow; screenshots are identical to the 2.3.2 build.
-- `npm audit` — 0 vulnerabilities; type-check, lint, build and 8 unit tests pass.
+- All 26 routes loaded in Chromium at 1440px and 390px from the production build: no console errors, no failed requests, no horizontal overflow, no `bg-*` element without its colour.
+- Clicked through on the same build: sidebar and mobile menu, tooltips and popovers, modals, maps, tables, forms, user pages, dropdown and footer menus. The Google Maps example was tested with a stand-in for Google's script, not with a real key.
+- `npm audit` — 0 vulnerabilities; type-check, lint, format check, build and 31 unit tests pass. New tests cover the demo pages, the component and icon registration, and the compiled colours.
 
 ## [2.3.2] - 2026-11-16 - **Bootstrap 5.3.9 & Dependency Refresh**
 

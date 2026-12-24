@@ -17,12 +17,14 @@ This template has been **completely modernized** and enhanced with significant i
 - **Dependencies Refreshed**: Bootstrap-Vue-Next 1.5, Vue 3.5.48, Vue Router 5.7, Vite 8.4, Chart.js 4.6.3, ESLint 10.17, sass 1.109, vue-tsc 3.4. `npm audit` is clean again.
 - **Requires Node.js 22.22.2+, 24.15+ or 26+**.
 - **One place for the deploy path**: change `base` in `vite.config.ts`; the router follows it.
+- **Demo page repairs**: background colours, sidebar scrolling, the mobile menu, tooltips and popovers, modals, maps, tables, button groups, form buttons and the links between the user pages. The [changelog](CHANGELOG.md) lists them all, with notes for updating an existing project.
+- **More tests**: they check the demo pages, the component and icon registration, and the compiled colours.
 
 ### **Previous Enhancements (November 2026)**
 
-- **Bootstrap 5.3.9** and **Bootstrap-Vue-Next 1.2** (major upgrade, all demo components verified).
+- **Bootstrap 5.3.9** and **Bootstrap-Vue-Next 1.2** (major upgrade).
 - **Dependencies Refreshed**: Vue 3.5.45, Vue Router 5.5, Pinia 4.1, Vite 8.3.8, Vitest 5, jsdom 31, Chart.js 4.6, ESLint 10.15, Prettier 3.10, sass 1.108, vue-tsc 3.3.14. `npm audit` is clean. TypeScript stays on 6.0.3 until `vue-tsc` and typescript-eslint support TypeScript 7.
-- **Fixes**: Leaflet marker images on the Maps page, mobile horizontal overflow on Regular Tables and the Enhanced dashboard, stale version in the page title.
+- **Fixes**: Leaflet marker images are bundled with the template, mobile horizontal overflow on Regular Tables and the Enhanced dashboard, stale version in the page title.
 
 ### **Previous Enhancements (October 2026)**
 
@@ -145,7 +147,9 @@ npm run lint         # Run ESLint linter with auto-fix
 npm run preview      # Preview production build
 npm run test         # Run tests in watch mode
 npm run test:run     # Run tests once
+npm run test:coverage # Run tests with a coverage report
 npm run format       # Format code with Prettier
+npm run format:check # Check the formatting without changes
 npm run type-check   # Run TypeScript type checking
 ```
 
@@ -217,6 +221,16 @@ The project uses Vite for fast development and optimized builds. Configuration i
 
 Code quality is enforced with ESLint. Configuration is in `eslint.config.js`.
 
+### **Google Maps**
+
+The Maps page shows a Leaflet map without any setup. To try its Google Maps example, put your key in a file named `.env.local` in the project folder and restart the development server:
+
+```bash
+VITE_GOOGLE_MAPS_API_KEY=your_api_key_here
+```
+
+The key becomes part of the built site, so restrict it to your domain in the Google Cloud console.
+
 ### **Store Configuration**
 
 Pinia stores are configured in `src/stores/index.js` with persistence and devtools support.
@@ -268,7 +282,7 @@ This template has been migrated from Vue 2 to Vue 3.5. Key changes include:
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Run `npm run lint` to check code quality
+4. Run `npm run lint` and `npm run test:run`
 5. Submit a pull request
 
 ## 📄 **License**
