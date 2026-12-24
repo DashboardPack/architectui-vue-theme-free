@@ -19,6 +19,13 @@ describe('Styles', () => {
     expect(invalid).toBeNull()
   })
 
+  it('loads the stylesheet of Bootstrap-Vue-Next before the theme', () => {
+    const main = readFileSync(join(root, 'src/main.js'), 'utf8')
+    const library = main.indexOf("import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'")
+    expect(library).toBeGreaterThan(-1)
+    expect(library).toBeLessThan(main.indexOf("import './assets/base.scss'"))
+  })
+
   it('does not import the CSS of a package into a scoped style block', () => {
     // Scoped rules never match the elements that a library such as Leaflet creates itself
     const scoped = readdirSync(join(root, 'src'), { recursive: true, encoding: 'utf8' })

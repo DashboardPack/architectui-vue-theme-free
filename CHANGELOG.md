@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Whole template**
 
 - **Background colours**: every Bootstrap `bg-*` colour class was transparent, because Bootstrap's Sass functions were not loaded before its variables. Status badges were white on white, and icon circles and avatars were missing.
+- **Bootstrap-Vue-Next styles**: the stylesheet of the library was not loaded. Sortable table headers show their arrows, file inputs and pill-shaped pagination look as intended, and the pagination examples fit on phones.
 - **Sidebar**: the menu scrolls when it is taller than the window. With a submenu open, the last entries could not be reached by mouse wheel or touch.
 - **Mobile menu**: it closes when you choose an entry or tap next to it.
 - **"HOT" badge**: it was invisible in the sidebar menu and now sits beside its entry.
@@ -63,7 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - All 26 routes loaded in Chromium at 1440px and 390px from the production build: no console errors, no failed requests, no horizontal overflow, no `bg-*` element without its colour.
 - Clicked through on the same build: sidebar and mobile menu, tooltips and popovers, modals, maps, tables, forms, user pages, dropdown and footer menus. The Google Maps example was tested with a stand-in for Google's script, not with a real key.
-- `npm audit` — 0 vulnerabilities; type-check, lint, format check, build and 31 unit tests pass. New tests cover the demo pages, the component and icon registration, and the compiled colours.
+- `npm audit` — 0 vulnerabilities; type-check, lint, format check, build and 32 unit tests pass. New tests cover the demo pages, the component and icon registration, and the styles.
 
 ## [2.3.2] - 2026-11-16 - **Bootstrap 5.3.9 & Dependency Refresh**
 

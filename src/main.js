@@ -2,6 +2,9 @@ import { createApp } from 'vue'
 import router from './router'
 import pinia from './stores'
 
+// Styles of the Bootstrap-Vue-Next components, before the theme so that the theme can override them
+import 'bootstrap-vue-next/dist/bootstrap-vue-next.css'
+
 // Import the original base.scss which includes all theme styling
 import './assets/base.scss'
 

@@ -18,7 +18,7 @@ This template has been **completely modernized** and enhanced with significant i
 - **Requires Node.js 22.22.2+, 24.15+ or 26+**.
 - **One place for the deploy path**: change `base` in `vite.config.ts`; the router follows it.
 - **Demo page repairs**: background colours, sidebar scrolling, the mobile menu, tooltips and popovers, modals, maps, tables, button groups, form buttons and the links between the user pages. The [changelog](CHANGELOG.md) lists them all, with notes for updating an existing project.
-- **More tests**: they check the demo pages, the component and icon registration, and the compiled colours.
+- **More tests**: they check the demo pages, the component and icon registration, and the styles.
 
 ### **Previous Enhancements (November 2026)**
 
