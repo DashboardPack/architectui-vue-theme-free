@@ -347,9 +347,9 @@ $widget-spacer: $spacer;
   position: relative;
   display: block;
   padding: 0.5rem 1rem;
-  color: #212529;
+  color: var(--bs-list-group-color, #212529);
   text-decoration: none;
-  background-color: #fff;
+  background-color: var(--bs-list-group-bg, #fff);
   border: 1px solid rgba(0, 0, 0, 0.125);
 }
 
