@@ -9,7 +9,7 @@
             <b-dropdown
               variant="link"
               no-caret
-              right
+              placement="bottom-end"
               class="p-0 border-0 bg-transparent profile-dropdown"
               menu-class="dropdown-menu-lg"
             >
@@ -56,7 +56,7 @@
               @click="handleCalendarClick"
             >
               <font-awesome-icon icon="calendar-alt" />
-              <b-tooltip target="calendar-btn" placement="bottom"> View Calendar Events </b-tooltip>
+              <b-tooltip target="calendar-btn" placement="bottom" teleport-to="body"> View Calendar Events </b-tooltip>
             </b-button>
           </div>
         </div>
@@ -85,15 +85,15 @@ export default defineComponent({
       // Handle user menu actions
 
       switch (action) {
-      case 'profile':
-        // Navigate to profile
-        break
-      case 'settings':
-        // Navigate to settings
-        break
-      case 'logout':
-        // Handle logout
-        break
+        case 'profile':
+          // Navigate to profile
+          break
+        case 'settings':
+          // Navigate to settings
+          break
+        case 'logout':
+          // Handle logout
+          break
       }
     }
 

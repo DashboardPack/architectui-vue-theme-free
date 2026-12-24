@@ -127,6 +127,11 @@
     }
   }
 
+  // The hover lift would tie the fixed menus above to their card instead of the window
+  .card:hover {
+    transform: none !important;
+  }
+
   .popover {
     max-width: initial;
     .arrow {
