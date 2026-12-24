@@ -160,6 +160,13 @@ export default createRouter({
       path: '/charts/chartjs',
       name: 'chartjs',
       component: () => import('../DemoPages/Charts/Chartjs.vue')
+    },
+
+    // Unknown addresses open the dashboard
+
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/'
     }
   ]
 })
